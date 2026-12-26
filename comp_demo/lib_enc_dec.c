@@ -1,20 +1,12 @@
 #include <assert.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #include <math.h>
 #include "lib_enc_dec.h"
 #include "w97.h"
 #include "lib_bin_coding.h"
 
-
-double calcLambda(int stepSize)
-{
-  double a = 0.876165489735865;
-  double b = 0.22992775015755773;
-  double c = -1.106093239893423;
-  double lambda = a * stepSize * stepSize + b * stepSize + c;
-  return lambda;
-}
 
 int calcBitdepth(int* src, int n)
 {

@@ -4,13 +4,8 @@
 #define USE_SQRT2_NORMALIZATION 1
 
 //define macros for transform scaling
-#if USE_SQRT2_NORMALIZATION
-#define TRAFO_SCALE    1.41421356 //sqrt(2)
-#define TRAFO_SCALE_2D 2
-#else
-#define TRAFO_SCALE    1.0
-#define TRAFO_SCALE_2D 1
-#endif
+#define TRAFO_SCALE    (USE_SQRT2_NORMALIZATION == 1 ? 1.4142135624 : 1.0)
+#define TRAFO_SCALE_2D (int)(TRAFO_SCALE * TRAFO_SCALE)
 
 //datatype for biorthogonal 4.4 wavelet filter banks
 typedef struct

@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdbool.h>
 
 //config
@@ -22,12 +21,13 @@
 #define CUT_LH_HL_HH 2
 #define NUM_CUTTINGS 3
 
+//interpolate the Lagrange multiplier as a quadratic polynomial of the quantization step size
+#define LAMBDA(q_stepSize) (0.88 * q_stepSize * q_stepSize + 0.23 * q_stepSize - 1.11)
+
 
 typedef unsigned char uchar;
 typedef unsigned long ulong;
 
-//calculate the Lagrange multiplier from quant size
-double calcLambda(int stepSize);
 //few helper functions
 int calcBitdepth(int* src, int n);
 ulong dist_ssd(int* src, int* ref, int width, int height, int stride);

@@ -1,9 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <string.h>
-#include <math.h>
 #include "lib_enc_dec.h"
 
 
@@ -20,7 +18,7 @@ int main(int argc, char **argv)
   int width     = atoi(argv[2]);
   int height    = atoi(argv[3]);
   int stepSize  = atoi(argv[4]);
-  double lambda = argc == 6 ? atof(argv[5]) : calcLambda(stepSize);
+  double lambda = argc == 6 ? atof(argv[5]) : LAMBDA(stepSize);
   int* x        = (int*)malloc(width * height * sizeof(int));
   int* pred     = (int*)malloc(width * height * sizeof(int));
   int* resi     = (int*)malloc(width * height * sizeof(int));
